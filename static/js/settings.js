@@ -3494,6 +3494,7 @@ const INTG_TYPES = {
   codex:   { label: 'Codex',   icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 10.696.453a6.023 6.023 0 0 0-5.75 4.172 6.061 6.061 0 0 0-3.946 2.945 6.024 6.024 0 0 0 .742 7.099 5.98 5.98 0 0 0 .516 4.911 6.046 6.046 0 0 0 6.51 2.9A5.996 5.996 0 0 0 13.26 23.547a6.023 6.023 0 0 0 5.75-4.172 6.061 6.061 0 0 0 3.946-2.945 6.024 6.024 0 0 0-.674-6.609zM13.26 21.047a4.508 4.508 0 0 1-2.886-1.041l.143-.082 4.793-2.769a.777.777 0 0 0 .391-.676V10.34l2.026 1.17a.072.072 0 0 1 .039.061v5.596a4.532 4.532 0 0 1-4.506 4.48zM3.968 17.64a4.473 4.473 0 0 1-.537-3.018l.143.086 4.793 2.769a.79.79 0 0 0 .782 0l5.852-3.379v2.34a.072.072 0 0 1-.029.062l-4.845 2.796a4.532 4.532 0 0 1-6.159-1.656zM2.804 7.922a4.49 4.49 0 0 1 2.348-1.973V11.6a.778.778 0 0 0 .391.676l5.852 3.378-2.026 1.17a.072.072 0 0 1-.068 0L4.456 14.03a4.532 4.532 0 0 1-1.652-6.108zm16.423 3.823L13.375 8.367l2.026-1.17a.072.072 0 0 1 .068 0l4.845 2.796a4.525 4.525 0 0 1-.7 8.08V12.42a.778.778 0 0 0-.387-.676zm2.015-3.025l-.143-.086-4.793-2.769a.79.79 0 0 0-.782 0L9.672 9.243V6.903a.072.072 0 0 1 .029-.062l4.845-2.796a4.525 4.525 0 0 1 6.696 4.675zM8.598 12.66L6.57 11.49a.072.072 0 0 1-.039-.061V5.833a4.525 4.525 0 0 1 7.413-3.48l-.143.082-4.793 2.769a.777.777 0 0 0-.391.676l-.019 6.78zm1.1-2.379l2.607-1.505 2.607 1.505v3.01l-2.607 1.505-2.607-1.505z"/></svg>' },
   claude:  { label: 'Claude',  icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>' },
   vault:   { label: 'Vault',   icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
+  openbao: { label: 'OpenBao', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>' },
   plugin:  { label: 'Plugin',  icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>' },
 };
 
@@ -3587,7 +3588,7 @@ async function initUnifiedIntegrations() {
   }
 
   async function fetchAll() {
-    const [apiRes, calRes, cardRes, contactsRes, emailAccountsRes, mcpRes, vaultRes, tokenRes, calendarsRes, pluginsRes] = await Promise.all([
+    const [apiRes, calRes, cardRes, contactsRes, emailAccountsRes, mcpRes, vaultRes, tokenRes, calendarsRes, pluginsRes, openbaoRes] = await Promise.all([
       fetch('/api/auth/integrations', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { integrations: [] }).catch(() => ({ integrations: [] })),
       fetch('/api/calendar/config/accounts', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { accounts: [] }).catch(() => ({ accounts: [] })),
       fetch('/api/contacts/config', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
@@ -3598,6 +3599,7 @@ async function initUnifiedIntegrations() {
       fetch('/api/tokens', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : []).catch(() => []),
       fetch('/api/calendar/calendars', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { calendars: [] }).catch(() => ({ calendars: [] })),
       fetch('/api/plugins', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch('/api/openbao/config', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]);
     const items = [];
     // API integrations
@@ -3655,6 +3657,14 @@ async function initUnifiedIntegrations() {
       if (!agentType) continue;
       const detail = `${tok.token_prefix || 'token'}... - ${scopes.join(', ') || 'chat'}`;
       items.push({ type: agentType, id: tok.id, name: tok.name || (agentType === 'claude' ? 'Claude Agent' : 'Codex Agent'), detail, enabled: true, data: tok });
+    }
+    // OpenBao — always show one card (configured or unconfigured)
+    {
+      const obConfigured = Boolean(openbaoRes.configured);
+      const obDetail = obConfigured
+        ? (openbaoRes.url ? `Connected — ${openbaoRes.url}` : 'Configured')
+        : 'Click to configure plugin secrets backend';
+      items.push({ type: 'openbao', id: '__openbao__', name: 'OpenBao (Plugin Secrets)', detail: obDetail, enabled: obConfigured, data: openbaoRes });
     }
     // Vaultwarden removed as an integration option.
     // One card per plugin — consistent with Added Models (one card per endpoint)
@@ -3816,6 +3826,7 @@ async function initUnifiedIntegrations() {
           else if (type === 'mcp') await fetch(`/api/mcp/servers/${id}`, { method: 'DELETE', credentials: 'same-origin' });
           else if (type === 'codex' || type === 'claude') await fetch(`/api/tokens/${id}`, { method: 'DELETE', credentials: 'same-origin' });
           else if (type === 'vault') await fetch('/api/vault/logout', { method: 'POST', credentials: 'same-origin' });
+          else if (type === 'openbao') await fetch('/api/openbao/config', { method: 'DELETE', credentials: 'same-origin' });
         } catch (_) {}
         formEl.style.display = 'none';
         await renderList();
@@ -4244,6 +4255,7 @@ async function initUnifiedIntegrations() {
     else if (type === 'codex') showAgentForm('codex', editId);
     else if (type === 'claude') showAgentForm('claude', editId);
     else if (type === 'vault') showVaultForm();
+    else if (type === 'openbao') showOpenBaoForm();
     else if (type === 'plugin') { /* handled by renderList click — no-op here */ }
   }
 
@@ -5484,6 +5496,93 @@ async function initUnifiedIntegrations() {
         await fetch('/api/vault/logout', { method: 'POST', credentials: 'same-origin' });
         msg('Logged out', 'var(--green,#50fa7b)');
         await refreshStatus(); await renderList();
+      } catch (e) { msg('Error: ' + e.message, 'var(--red)'); }
+    });
+  }
+
+  // ── OpenBao form ──
+  async function showOpenBaoForm() {
+    formEl.innerHTML = `
+      <div class="admin-card" style="margin-top:8px">
+        <h2 style="font-size:13px">OpenBao — Plugin Secrets Backend</h2>
+        <div id="uf-ob-status" style="font-size:11px;opacity:0.7;margin-bottom:8px">Loading...</div>
+        <div class="settings-col">
+          <div class="settings-row"><label class="settings-label">Server URL</label><input id="uf-ob-url" class="settings-input" placeholder="http://openbao.local:8200"></div>
+          <div class="settings-row"><label class="settings-label">Token</label><input id="uf-ob-token" class="settings-input" type="password" placeholder="Leave blank to keep existing token"></div>
+          <div class="settings-row"><label class="settings-label">KV Mount</label><input id="uf-ob-mount" class="settings-input" placeholder="secret" value="secret"></div>
+          <div class="settings-row"><label class="settings-label">Prefix</label><input id="uf-ob-prefix" class="settings-input" placeholder="odysseus/plugins" value="odysseus/plugins"></div>
+          <div class="settings-row" style="margin-top:10px;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;">
+            <span id="uf-ob-msg" style="font-size:11px;flex:1;margin-right:8px"></span>
+            <button class="admin-btn-add" id="uf-ob-test" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));">Test</button>
+            <button class="admin-btn-add" id="uf-ob-save" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));font-weight:600;">Save</button>
+            <button class="admin-btn-add" id="uf-ob-cancel" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));">Cancel</button>
+          </div>
+          <div style="font-size:10px;opacity:0.5;margin-top:6px;line-height:1.4">
+            When configured, plugin settings (MCP URLs, auth headers) are stored as KV v2 secrets in OpenBao instead of plain JSON files. The token is stored locally and never returned by the API.
+          </div>
+        </div>
+      </div>`;
+
+    const msg = (text, color) => {
+      const m = el('uf-ob-msg');
+      m.textContent = text || '';
+      m.style.color = color || '';
+    };
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/api/openbao/config', { credentials: 'same-origin' });
+        const d = await r.json();
+        el('uf-ob-url').value = d.url || '';
+        el('uf-ob-mount').value = d.mount || 'secret';
+        el('uf-ob-prefix').value = d.prefix || 'odysseus/plugins';
+        const statusEl = el('uf-ob-status');
+        if (d.configured) {
+          statusEl.textContent = `Configured — ${d.url} (token set)`;
+          statusEl.style.color = 'var(--green,#50fa7b)';
+        } else {
+          statusEl.textContent = 'Not configured — plugin settings stored as local JSON files';
+          statusEl.style.color = '';
+        }
+      } catch (_) {
+        el('uf-ob-status').textContent = 'Failed to load config';
+      }
+    }
+    await refreshStatus();
+
+    el('uf-ob-cancel').addEventListener('click', () => { formEl.style.display = 'none'; });
+
+    el('uf-ob-test').addEventListener('click', async () => {
+      msg('Testing...');
+      try {
+        const r = await fetch('/api/openbao/test', { method: 'POST', credentials: 'same-origin' });
+        const d = await r.json();
+        if (d.ok) msg(`Connected — OpenBao ${d.version || ''}`, 'var(--green,#50fa7b)');
+        else msg(d.error || 'Connection failed', 'var(--red)');
+      } catch (e) { msg('Error: ' + e.message, 'var(--red)'); }
+    });
+
+    el('uf-ob-save').addEventListener('click', async () => {
+      msg('Saving...');
+      try {
+        const r = await fetch('/api/openbao/config', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: el('uf-ob-url').value.trim(),
+            token: el('uf-ob-token').value,
+            mount: el('uf-ob-mount').value.trim() || 'secret',
+            prefix: el('uf-ob-prefix').value.trim() || 'odysseus/plugins',
+          }),
+        });
+        const d = await r.json();
+        if (d.ok) {
+          el('uf-ob-token').value = '';
+          if (d.probe?.ok) msg(`Saved — OpenBao ${d.probe.version || ''}`, 'var(--green,#50fa7b)');
+          else if (d.probe?.error) msg(`Saved — probe failed: ${d.probe.error}`, 'var(--orange,#ffb86c)');
+          else msg('Saved', 'var(--green,#50fa7b)');
+          await refreshStatus(); await renderList();
+        } else msg(d.error || 'Failed', 'var(--red)');
       } catch (e) { msg('Error: ' + e.message, 'var(--red)'); }
     });
   }
