@@ -62,6 +62,12 @@ def _save_config(cfg: dict) -> None:
     payload = json.dumps(cfg, indent=2)
     try:
         fd = os.open(str(OPENBAO_FILE), os.O_WRONLY | os.O_CREAT | os.O_TRUNC, 0o600)
+        # fchmod normalizes permissions on both new and existing files — O_CREAT
+        # mode is ignored when the file already exists (inode is reused).
+        try:
+            os.fchmod(fd, 0o600)
+        except (AttributeError, OSError):
+            pass  # Windows: no-op
         with os.fdopen(fd, "w", encoding="utf-8") as f:
             f.write(payload)
     except (AttributeError, OSError):
