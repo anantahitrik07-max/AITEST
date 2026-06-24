@@ -3494,6 +3494,8 @@ const INTG_TYPES = {
   codex:   { label: 'Codex',   icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M22.282 9.821a5.985 5.985 0 0 0-.516-4.91 6.046 6.046 0 0 0-6.51-2.9A6.065 6.065 0 0 0 10.696.453a6.023 6.023 0 0 0-5.75 4.172 6.061 6.061 0 0 0-3.946 2.945 6.024 6.024 0 0 0 .742 7.099 5.98 5.98 0 0 0 .516 4.911 6.046 6.046 0 0 0 6.51 2.9A5.996 5.996 0 0 0 13.26 23.547a6.023 6.023 0 0 0 5.75-4.172 6.061 6.061 0 0 0 3.946-2.945 6.024 6.024 0 0 0-.674-6.609zM13.26 21.047a4.508 4.508 0 0 1-2.886-1.041l.143-.082 4.793-2.769a.777.777 0 0 0 .391-.676V10.34l2.026 1.17a.072.072 0 0 1 .039.061v5.596a4.532 4.532 0 0 1-4.506 4.48zM3.968 17.64a4.473 4.473 0 0 1-.537-3.018l.143.086 4.793 2.769a.79.79 0 0 0 .782 0l5.852-3.379v2.34a.072.072 0 0 1-.029.062l-4.845 2.796a4.532 4.532 0 0 1-6.159-1.656zM2.804 7.922a4.49 4.49 0 0 1 2.348-1.973V11.6a.778.778 0 0 0 .391.676l5.852 3.378-2.026 1.17a.072.072 0 0 1-.068 0L4.456 14.03a4.532 4.532 0 0 1-1.652-6.108zm16.423 3.823L13.375 8.367l2.026-1.17a.072.072 0 0 1 .068 0l4.845 2.796a4.525 4.525 0 0 1-.7 8.08V12.42a.778.778 0 0 0-.387-.676zm2.015-3.025l-.143-.086-4.793-2.769a.79.79 0 0 0-.782 0L9.672 9.243V6.903a.072.072 0 0 1 .029-.062l4.845-2.796a4.525 4.525 0 0 1 6.696 4.675zM8.598 12.66L6.57 11.49a.072.072 0 0 1-.039-.061V5.833a4.525 4.525 0 0 1 7.413-3.48l-.143.082-4.793 2.769a.777.777 0 0 0-.391.676l-.019 6.78zm1.1-2.379l2.607-1.505 2.607 1.505v3.01l-2.607 1.505-2.607-1.505z"/></svg>' },
   claude:  { label: 'Claude',  icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M17.3041 3.541h-3.6718l6.696 16.918H24Zm-10.6082 0L0 20.459h3.7442l1.3693-3.5527h7.0052l1.3693 3.5528h3.7442L10.5363 3.5409Zm-.3712 10.2232 2.2914-5.9456 2.2914 5.9456Z"/></svg>' },
   vault:   { label: 'Vault',   icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg>' },
+  openbao: { label: 'OpenBao', icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/><circle cx="12" cy="16" r="1" fill="currentColor"/></svg>' },
+  plugin:  { label: 'Plugin',  icon: '<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M20.24 12.24a6 6 0 0 0-8.49-8.49L5 10.5V19h8.5l6.74-6.76z"/><line x1="16" y1="8" x2="2" y2="22"/><line x1="17.5" y1="15" x2="9" y2="15"/></svg>' },
 };
 
 // Config shared by the Codex Agent and Claude Agent forms. Both use the same
@@ -3586,7 +3588,7 @@ async function initUnifiedIntegrations() {
   }
 
   async function fetchAll() {
-    const [apiRes, calRes, cardRes, contactsRes, emailAccountsRes, mcpRes, vaultRes, tokenRes, calendarsRes] = await Promise.all([
+    const [apiRes, calRes, cardRes, contactsRes, emailAccountsRes, mcpRes, vaultRes, tokenRes, calendarsRes, pluginsRes, openbaoRes] = await Promise.all([
       fetch('/api/auth/integrations', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { integrations: [] }).catch(() => ({ integrations: [] })),
       fetch('/api/calendar/config/accounts', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { accounts: [] }).catch(() => ({ accounts: [] })),
       fetch('/api/contacts/config', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
@@ -3596,6 +3598,8 @@ async function initUnifiedIntegrations() {
       fetch('/api/vault/config', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
       fetch('/api/tokens', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : []).catch(() => []),
       fetch('/api/calendar/calendars', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : { calendars: [] }).catch(() => ({ calendars: [] })),
+      fetch('/api/plugins', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : []).catch(() => []),
+      fetch('/api/openbao/config', { credentials: 'same-origin' }).then(r => r.ok ? r.json() : {}).catch(() => ({})),
     ]);
     const items = [];
     // API integrations
@@ -3654,15 +3658,83 @@ async function initUnifiedIntegrations() {
       const detail = `${tok.token_prefix || 'token'}... - ${scopes.join(', ') || 'chat'}`;
       items.push({ type: agentType, id: tok.id, name: tok.name || (agentType === 'claude' ? 'Claude Agent' : 'Codex Agent'), detail, enabled: true, data: tok });
     }
+    // OpenBao — always show one card (configured or unconfigured)
+    {
+      const obConfigured = Boolean(openbaoRes.configured);
+      const obDetail = obConfigured
+        ? (openbaoRes.url ? `Connected — ${openbaoRes.url}` : 'Configured')
+        : 'Click to configure plugin secrets backend';
+      items.push({ type: 'openbao', id: '__openbao__', name: 'OpenBao (Plugin Secrets)', detail: obDetail, enabled: obConfigured, data: openbaoRes });
+    }
     // Vaultwarden removed as an integration option.
+    // One card per plugin — consistent with Added Models (one card per endpoint)
+    const pluginList = Array.isArray(pluginsRes) ? pluginsRes : [];
+    for (const plugin of pluginList) {
+      const svcs = plugin.services || [];
+      const connectedCount = svcs.filter(s => s.status === 'connected').length;
+      const enabledCount = svcs.filter(s => s.enabled !== false).length;
+      const totalCount = svcs.length;
+      let detail;
+      if (!plugin.enabled) {
+        detail = plugin.description || 'disabled';
+      } else if (totalCount === 0) {
+        detail = plugin.description || 'no MCP services';
+      } else {
+        detail = `${connectedCount}/${totalCount} services connected`;
+      }
+      items.push({
+        type: 'plugin',
+        id: `plugin_${plugin.name}`,
+        name: plugin.name,
+        detail,
+        enabled: plugin.enabled && connectedCount > 0,
+        pluginEnabled: plugin.enabled,
+        data: { plugin, svc: null },
+      });
+    }
     return items;
   }
 
+  function renderPluginCard(item) {
+    const _e = s => { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; };
+    const plugin = item.data.plugin;
+    const version = plugin.version ? `v${_e(plugin.version)}` : '';
+    const svcs = plugin.services || [];
+    const connectedCount = svcs.filter(s => s.status === 'connected').length;
+    const totalCount = svcs.length;
+    const statusDot = item.enabled
+      ? '<span style="width:8px;height:8px;border-radius:50%;background:var(--color-success,#50fa7b);flex-shrink:0;animation:cookbook-notif-pulse 2s ease-in-out infinite;" title="Active"></span>'
+      : (item.pluginEnabled
+        ? '<span style="width:8px;height:8px;border-radius:50%;background:#ffb86c;flex-shrink:0;" title="Enabled — no services connected"></span>'
+        : '<span style="width:8px;height:8px;border-radius:50%;background:var(--fg);opacity:0.2;flex-shrink:0;" title="Disabled"></span>');
+    const svcLabel = totalCount > 0
+      ? `<span style="font-size:9px;opacity:0.5;margin-left:4px">${connectedCount}/${totalCount} svcs</span>`
+      : '';
+    const toggleChecked = item.pluginEnabled ? 'checked' : '';
+    const safeName = _e(plugin.name);
+    const safeDetail = _e(item.detail || '');
+    return `<div class="intg-card plugin-intg-card" data-intg-id="${safeName}" data-intg-type="plugin" data-plugin-name="${safeName}" style="display:flex;align-items:center;gap:10px;padding:8px 10px;border:1px solid var(--border);border-radius:8px;background:color-mix(in srgb, var(--fg) 3%, transparent);margin-bottom:6px;cursor:pointer;transition:all 0.15s;" title="Click to configure">
+      <span style="color:#bd93f9;flex-shrink:0">${INTG_TYPES.plugin.icon}</span>
+      <div style="flex:1;min-width:0">
+        <div style="font-size:12px;font-weight:600;display:flex;align-items:center;gap:5px">
+          ${safeName}
+          ${version ? `<span style="font-size:9px;font-weight:normal;opacity:0.45">${version}</span>` : ''}
+          <span style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;padding:1px 5px;border:1px solid color-mix(in srgb,#bd93f9 50%,transparent);border-radius:3px;color:#bd93f9;background:color-mix(in srgb,#bd93f9 12%,transparent);">Plugin</span>
+          ${svcLabel}
+        </div>
+        <div style="font-size:11px;opacity:0.5;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">${safeDetail}</div>
+      </div>
+      ${statusDot}
+      <label class="admin-switch plugin-toggle-label" data-plugin-name="${safeName}" title="${item.pluginEnabled ? 'Disable' : 'Enable'} plugin" style="flex-shrink:0" onclick="event.stopPropagation()">
+        <input type="checkbox" class="plugin-enable-chk" data-plugin-name="${safeName}" ${toggleChecked}>
+        <span class="admin-slider"></span>
+      </label>
+    </div>`;
+  }
+
   function renderCard(item) {
+    if (item.type === 'plugin') return renderPluginCard(item);
     const t = INTG_TYPES[item.type] || INTG_TYPES.api;
-    // Static enabled/disabled indicator — same dot every integration
-    // type gets. (The clickable glow-on-test variant for email was
-    // removed earlier; this matches the API/CalDAV/MCP pattern.)
     const statusDot = item.enabled
       ? '<span style="width:8px;height:8px;border-radius:50%;background:var(--color-success,#50fa7b);flex-shrink:0;--notif-glow:var(--color-success,#50fa7b);animation:cookbook-notif-pulse 2s ease-in-out infinite;" title="Active"></span>'
       : '<span style="width:8px;height:8px;border-radius:50%;background:var(--fg);opacity:0.3;flex-shrink:0" title="Disabled"></span>';
@@ -3686,26 +3758,50 @@ async function initUnifiedIntegrations() {
         <span style="flex:1;line-height:1.35">${integrationNotice}</span>
         <button type="button" class="admin-btn-sm intg-open-email-settings" style="white-space:nowrap;">Email settings</button>
       </div>` : '';
-    if (items.length === 0) {
-      listEl.innerHTML = noticeHtml + '<div style="padding:12px;opacity:0.5;font-size:12px;text-align:center">No integrations configured</div>';
-    } else {
-      listEl.innerHTML = noticeHtml + items.map(renderCard).join('');
-    }
+    const pluginItems = items.filter(i => i.type === 'plugin');
+    const otherItems = items.filter(i => i.type !== 'plugin');
+    const _sectionHead = (label) => `<div style="font-size:10px;font-weight:600;text-transform:uppercase;letter-spacing:0.6px;opacity:0.45;margin:10px 0 4px 2px;display:flex;align-items:center;gap:6px"><span>${label}</span><span style="flex:1;height:1px;background:var(--border);opacity:0.5;margin-left:4px"></span></div>`;
+    let html = noticeHtml;
+    if (pluginItems.length > 0) html += _sectionHead('Installed Plugins') + pluginItems.map(renderCard).join('');
+    if (otherItems.length > 0) html += (pluginItems.length > 0 ? _sectionHead('Other Integrations') : '') + otherItems.map(renderCard).join('');
+    if (items.length === 0) html += '<div style="padding:12px;opacity:0.5;font-size:12px;text-align:center">No integrations configured</div>';
+    listEl.innerHTML = html;
     listEl.querySelector('.intg-open-email-settings')?.addEventListener('click', (e) => {
       e.stopPropagation();
       _openEmailSettings();
     });
-    // Wire edit clicks
+    // Wire plugin enable/disable toggles (on card, without opening form)
+    listEl.querySelectorAll('.plugin-enable-chk').forEach(chk => {
+      chk.addEventListener('change', async (e) => {
+        e.stopPropagation();
+        const pluginName = chk.dataset.pluginName;
+        const enabling = chk.checked;
+        const url = `/api/plugins/${encodeURIComponent(pluginName)}/${enabling ? 'enable' : 'disable'}`;
+        try {
+          await fetch(url, { method: 'POST', credentials: 'same-origin' });
+        } catch (_) {}
+        await renderList();
+        notifyIntegrationsChanged();
+      });
+    });
+    // Wire edit clicks — clicking an active card collapses the form (toggle).
     listEl.querySelectorAll('.intg-card').forEach(card => {
       card.addEventListener('click', (e) => {
-        if (e.target.closest('.intg-del-btn')) return;
+        if (e.target.closest('.intg-del-btn') || e.target.closest('.plugin-toggle-label')) return;
         const type = card.dataset.intgType;
         const id = card.dataset.intgId;
-        // Toggle a class instead of mutating inline borderColor — the
-        // inline border shorthand made the reset unreliable, leaving
-        // stale accent borders on previously-clicked cards.
+        const wasActive = card.classList.contains('intg-card-active');
         listEl.querySelectorAll('.intg-card.intg-card-active').forEach(c => c.classList.remove('intg-card-active'));
+        if (wasActive) {
+          formEl.style.display = 'none';
+          return;
+        }
         card.classList.add('intg-card-active');
+        if (type === 'plugin') {
+          const item = items.find(x => x.id === `plugin_${card.dataset.pluginName}`);
+          if (item) showPluginForm(item.data.plugin.name, item.data.plugin);
+          return;
+        }
         showForm(type, id);
       });
     });
@@ -3730,11 +3826,422 @@ async function initUnifiedIntegrations() {
           else if (type === 'mcp') await fetch(`/api/mcp/servers/${id}`, { method: 'DELETE', credentials: 'same-origin' });
           else if (type === 'codex' || type === 'claude') await fetch(`/api/tokens/${id}`, { method: 'DELETE', credentials: 'same-origin' });
           else if (type === 'vault') await fetch('/api/vault/logout', { method: 'POST', credentials: 'same-origin' });
+          else if (type === 'openbao') await fetch('/api/openbao/config', { method: 'DELETE', credentials: 'same-origin' });
         } catch (_) {}
         formEl.style.display = 'none';
         await renderList();
         notifyIntegrationsChanged();
       });
+    });
+  }
+
+  async function showPluginForm(pluginName, pluginData) {
+    const _esc = s => { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; };
+
+    let plugin = pluginData;
+    try {
+      const r = await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/refresh`, {
+        method: 'POST', credentials: 'same-origin'
+      });
+      if (r.ok) plugin = await r.json();
+    } catch (_) {}
+
+    // ── Deps section (reused from Task 7) ─────────────────────────────────
+    const depsHtml = (plugin.validation_issues && plugin.validation_issues.length)
+      ? plugin.validation_issues.map(issue => {
+          const label = issue.env || issue.integration;
+          const satisfiedLocally = issue.type === 'env_missing' && issue.env &&
+            (plugin.services || []).some(svc =>
+              (svc.url_source === 'local' || svc.url_source === 'env') &&
+              issue.env.toUpperCase().includes(svc.name.toUpperCase())
+            );
+          if (satisfiedLocally) {
+            return `<div style="display:flex;align-items:center;gap:5px;font-size:11px"><span style="color:var(--color-success,#50fa7b)">✓</span> ${_esc(label)} <span style="opacity:0.5">— set (local)</span></div>`;
+          }
+          const icon = issue.severity === 'error' ? '✗' : '⚠';
+          const color = issue.severity === 'error' ? 'var(--red)' : '#ffb86c';
+          const hint = issue.type === 'env_missing' ? '— not set' : '— not configured';
+          return `<div style="display:flex;align-items:center;gap:5px;font-size:11px"><span style="color:${color}">${icon}</span> ${_esc(label)} <span style="opacity:0.5">${hint}</span></div>`;
+        }).join('')
+      : '<div style="font-size:11px;color:var(--color-success,#50fa7b)">✓ All dependencies satisfied</div>';
+
+    // ── Helper: toggle slider HTML ─────────────────────────────────────────
+    function _toggleHtml(id, checked) {
+      return `<span style="position:relative;display:inline-block;width:28px;height:16px;flex-shrink:0">
+        <input type="checkbox" id="${id}" ${checked ? 'checked' : ''} style="opacity:0;width:0;height:0;position:absolute">
+        <span class="tog-track" data-for="${id}" style="position:absolute;inset:0;background:${checked ? 'var(--accent,#bd93f9)' : 'color-mix(in srgb,var(--fg) 20%,transparent)'};border-radius:16px;transition:background 0.2s;cursor:pointer"></span>
+        <span class="tog-thumb" data-for="${id}" style="position:absolute;top:1px;left:${checked ? '13px' : '1px'};width:14px;height:14px;background:#fff;border-radius:50%;transition:left 0.2s;pointer-events:none"></span>
+      </span>`;
+    }
+    function _syncToggle(id, checked) {
+      formEl.querySelectorAll(`.tog-track[data-for="${id}"]`).forEach(t => {
+        t.style.background = checked ? 'var(--accent,#bd93f9)' : 'color-mix(in srgb,var(--fg) 20%,transparent)';
+      });
+      formEl.querySelectorAll(`.tog-thumb[data-for="${id}"]`).forEach(t => {
+        t.style.left = checked ? '13px' : '1px';
+      });
+    }
+
+    // ── Services HTML ──────────────────────────────────────────────────────
+    const servicesHtml = (plugin.services || []).map((svc, idx) => {
+      const dot = svc.status === 'connected' ? '#50fa7b' : svc.status === 'unconfigured' ? '#555' : '#ffb86c';
+      const toolLabel = svc.status === 'connected' ? `${svc.enabled_tool_count ?? svc.tool_count}/${svc.tool_count} tools` : '—';
+      const svcToggleId = `svc-tog-${idx}`;
+      const svcEnabled = svc.enabled !== false;
+
+      // Find settings schema entries for url and headers
+      const schema = svc.settings_schema || [];
+      const urlSchema = schema.find(s => s.key === 'url');
+      const hdrsSchema = schema.find(s => s.key === 'headers');
+      const vals = svc.settings_values || {};
+      const urlVal = vals['url'] || '';
+      const hdrsVal = vals['headers'] || '';
+      const isEnvLocked = svc.url_source === 'env';
+      const sourceLabel = svc.url_source === 'env' ? 'env' : svc.url_source === 'local' ? 'local' : 'unset';
+      const lockIcon = isEnvLocked ? ' 🔒' : '';
+
+      const urlField = urlSchema ? `
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px">
+          <label style="font-size:10px;opacity:0.6;min-width:56px">${_esc(urlSchema.label)}${lockIcon}</label>
+          <input class="svc-url-field" data-svc="${_esc(svc.name)}" data-key="url"
+            value="${_esc(urlVal)}"
+            placeholder="${_esc(urlSchema.placeholder || '')}"
+            ${isEnvLocked ? 'disabled' : ''}
+            style="flex:1;font-size:10px;padding:2px 5px;background:var(--bg,#1e1e2e);border:1px solid ${isEnvLocked ? 'color-mix(in srgb,var(--fg) 15%,transparent)' : 'var(--border,#444)'};border-radius:4px;color:${isEnvLocked ? 'color-mix(in srgb,var(--fg) 45%,transparent)' : 'var(--fg)'};min-width:0" />
+          ${!isEnvLocked ? `<button class="admin-btn-sm svc-reset-btn" data-svc="${_esc(svc.name)}" data-key="url" data-default="${_esc(urlSchema.placeholder || '')}" style="font-size:9px;padding:1px 5px;opacity:0.55" title="Reset to placeholder">↺</button>` : `<span style="font-size:9px;padding:2px 6px;border:1px solid color-mix(in srgb,var(--accent,#bd93f9) 40%,transparent);border-radius:3px;color:var(--accent,#bd93f9);opacity:0.7">env</span>`}
+        </div>` : '';
+
+      const hdrsField = hdrsSchema ? `
+        <div style="display:flex;align-items:center;gap:4px;margin-bottom:4px">
+          <label style="font-size:10px;opacity:0.6;min-width:56px">${_esc(hdrsSchema.label)}</label>
+          <input class="svc-hdr-field" data-svc="${_esc(svc.name)}" data-key="headers"
+            type="${hdrsSchema.secret ? 'password' : 'text'}"
+            value="${_esc(hdrsVal)}"
+            placeholder="${_esc(hdrsSchema.placeholder || '')}"
+            style="flex:1;font-size:10px;padding:2px 5px;background:var(--bg,#1e1e2e);border:1px solid var(--border,#444);border-radius:4px;color:var(--fg);min-width:0" />
+          ${hdrsSchema.secret ? `<button type="button" class="admin-btn-sm svc-reveal-btn" data-svc="${_esc(svc.name)}" style="font-size:9px;padding:1px 5px;opacity:0.55" title="Show/hide">👁</button>` : ''}
+          <button class="admin-btn-sm svc-reset-btn" data-svc="${_esc(svc.name)}" data-key="headers" data-default="" style="font-size:9px;padding:1px 5px;opacity:0.55" title="Clear">↺</button>
+        </div>` : '';
+
+      const sourceRow = (urlSchema || hdrsSchema) ? `
+        <div style="font-size:9px;opacity:0.35;margin-top:2px">Source: ${_esc(sourceLabel)}</div>` : '';
+
+      const hasConfig = !!(urlSchema || hdrsSchema);
+      const chevronSvg = hasConfig ? `<svg class="svc-chevron" data-svc="${_esc(svc.name)}" width="10" height="10" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" style="opacity:0.35;transition:transform 0.15s;flex-shrink:0"><polyline points="6 9 12 15 18 9"/></svg>` : '';
+      return `<div class="plugin-svc-row" data-svc="${_esc(svc.name)}" style="padding:6px 8px;border:1px solid var(--border,#333);border-radius:6px;margin-bottom:5px">
+        <div class="svc-header-row" data-svc="${_esc(svc.name)}" style="display:flex;align-items:center;gap:8px;${hasConfig ? 'cursor:pointer;' : ''}">
+          <span style="width:6px;height:6px;border-radius:50%;background:${dot};flex-shrink:0"></span>
+          <span style="flex:1;font-size:11px"><strong>${_esc(svc.name)}</strong>${svc.description ? ' <span style="opacity:0.5">— ' + _esc(svc.description) + '</span>' : ''}</span>
+          <span style="font-size:10px;opacity:0.4">${toolLabel}</span>
+          <button class="admin-btn-sm plugin-test-btn" data-plugin="${_esc(pluginName)}" data-svc="${_esc(svc.name)}" style="font-size:9px;padding:2px 7px;" ${svc.status === 'unconfigured' ? 'disabled' : ''}>Test</button>
+          <label style="display:flex;align-items:center;gap:4px;cursor:pointer;font-size:10px" onclick="event.stopPropagation()">
+            ${_toggleHtml(svcToggleId, svcEnabled)}
+          </label>
+          ${chevronSvg}
+        </div>
+        ${hasConfig ? `<div class="svc-config-body" data-svc="${_esc(svc.name)}" style="display:none;margin-top:6px">${urlField}${hdrsField}${sourceRow}</div>` : ''}
+      </div>`;
+    }).join('');
+
+    // ── Plugin-level settings HTML ─────────────────────────────────────────
+    const schema = plugin.settings_schema || [];
+    const values = plugin.settings_values || {};
+    const settingsHtml = schema.map(field => {
+      const val = values[field.key] ?? field.default ?? '';
+      const resetDefault = String(field.default ?? field.placeholder ?? '');
+      if (field.type === 'select') {
+        const opts = (field.options || []).map(o =>
+          `<option value="${_esc(o.value)}" ${o.value === val ? 'selected' : ''}>${_esc(o.label)}</option>`
+        ).join('');
+        return `<div style="display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:6px">
+          <label style="flex:1;opacity:0.8">${_esc(field.label)}</label>
+          <select class="plugin-setting-field" data-key="${_esc(field.key)}" style="font-size:11px;padding:3px 6px;background:var(--bg,#1e1e2e);border:1px solid var(--border,#444);border-radius:4px;color:var(--fg)">${opts}</select>
+          <button class="admin-btn-sm plugin-setting-reset" data-key="${_esc(field.key)}" data-default="${_esc(resetDefault)}" style="font-size:9px;padding:1px 5px;opacity:0.55" title="Reset to default">↺</button>
+        </div>`;
+      }
+      const envHint = field.env_hint ? `<span style="font-size:9px;opacity:0.4;margin-left:4px">env: ${_esc(field.env_hint)}</span>` : '';
+      const inputType = field.secret ? 'password' : 'text';
+      return `<div style="display:flex;align-items:center;gap:6px;font-size:11px;margin-bottom:6px">
+        <label style="flex:1;opacity:0.8">${_esc(field.label)}${envHint}</label>
+        <input class="plugin-setting-field" data-key="${_esc(field.key)}" type="${inputType}" value="${_esc(String(val))}" placeholder="${_esc(field.placeholder || '')}" style="font-size:11px;padding:3px 6px;background:var(--bg,#1e1e2e);border:1px solid var(--border,#444);border-radius:4px;color:var(--fg);width:150px" />
+        <button class="admin-btn-sm plugin-setting-reset" data-key="${_esc(field.key)}" data-default="${_esc(resetDefault)}" style="font-size:9px;padding:1px 5px;opacity:0.55" title="Reset to default">↺</button>
+      </div>`;
+    }).join('');
+
+    // ── Full panel HTML ────────────────────────────────────────────────────
+    formEl.innerHTML = `
+      <div style="padding:12px 0">
+
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:12px;padding-bottom:10px;border-bottom:1px solid var(--border,#333)">
+          <div>
+            <span style="font-weight:600;font-size:13px">${_esc(plugin.name)}</span>
+            <span style="opacity:0.4;font-size:10px"> v${_esc(plugin.version)}${plugin.author ? ' · ' + _esc(plugin.author) : ''}</span>
+            ${plugin.addon_type ? `<span style="font-size:9px;text-transform:uppercase;letter-spacing:0.5px;padding:1px 5px;border:1px solid color-mix(in srgb,var(--accent,#bd93f9) 40%,transparent);border-radius:3px;color:var(--accent,#bd93f9);background:color-mix(in srgb,var(--accent,#bd93f9) 10%,transparent);margin-left:6px">${_esc(plugin.addon_type)}</span>` : ''}
+            <br><span style="opacity:0.5;font-size:10px">${_esc(plugin.description || '')}</span>
+          </div>
+          <label style="display:flex;align-items:center;gap:8px;cursor:pointer;font-size:11px">
+            <span style="opacity:0.6">Enabled</span>
+            ${_toggleHtml('plugin-form-enabled', plugin.enabled)}
+          </label>
+        </div>
+
+        ${plugin.services && plugin.services.length ? `
+        <div style="margin-bottom:12px">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.7px;opacity:0.45;margin-bottom:6px">Services</div>
+          ${servicesHtml}
+        </div>` : ''}
+
+        ${schema.length ? `
+        <div style="margin-bottom:12px">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.7px;opacity:0.45;margin-bottom:6px">Plugin Settings</div>
+          ${settingsHtml}
+        </div>` : ''}
+
+        ${plugin.validation_issues && plugin.validation_issues.length ? `
+        <div style="margin-bottom:12px">
+          <div style="font-size:9px;text-transform:uppercase;letter-spacing:0.7px;opacity:0.45;margin-bottom:6px">Dependencies</div>
+          ${depsHtml}
+        </div>` : ''}
+
+        <div id="plugin-form-msg" style="font-size:11px;min-height:16px;margin-bottom:8px"></div>
+
+        <div style="display:flex;justify-content:space-between;gap:6px">
+          <div style="display:flex;gap:6px">
+            <button type="button" class="admin-btn-sm" id="plugin-form-export" style="font-size:10px">Export Settings</button>
+            <label class="admin-btn-sm" style="font-size:10px;cursor:pointer">
+              Import Settings
+              <input type="file" id="plugin-form-import-file" accept=".json" style="display:none">
+            </label>
+          </div>
+          <div style="display:flex;gap:6px">
+            <button type="button" class="admin-btn-sm" id="plugin-form-cancel">Cancel</button>
+            <button type="button" class="admin-btn-add" id="plugin-form-save" style="font-size:11px">Save</button>
+          </div>
+        </div>
+      </div>`;
+
+    formEl.style.display = '';
+    const msgEl = formEl.querySelector('#plugin-form-msg');
+
+    // ── Plugin enable toggle ───────────────────────────────────────────────
+    formEl.querySelector('#plugin-form-enabled').addEventListener('change', async (e) => {
+      const action = e.target.checked ? 'enable' : 'disable';
+      _syncToggle('plugin-form-enabled', e.target.checked);
+      try {
+        await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/${action}`, {
+          method: 'POST', credentials: 'same-origin'
+        });
+        await renderList();
+      } catch (_) {
+        e.target.checked = !e.target.checked;
+        _syncToggle('plugin-form-enabled', e.target.checked);
+      }
+    });
+
+    // ── Per-service enable toggles ─────────────────────────────────────────
+    (plugin.services || []).forEach((svc, idx) => {
+      const togId = `svc-tog-${idx}`;
+      const cb = formEl.querySelector(`#${togId}`);
+      if (!cb) return;
+      cb.addEventListener('change', async (e) => {
+        _syncToggle(togId, e.target.checked);
+        const action = e.target.checked ? 'enable' : 'disable';
+        try {
+          await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/services/${encodeURIComponent(svc.name)}/${action}`, {
+            method: 'POST', credentials: 'same-origin'
+          });
+        } catch (_) {
+          e.target.checked = !e.target.checked;
+          _syncToggle(togId, e.target.checked);
+        }
+      });
+    });
+
+    // ── Service field resets ──────────────────────────────────────────────
+    formEl.querySelectorAll('.svc-reset-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const svcName = btn.dataset.svc;
+        const key = btn.dataset.key;
+        const def = btn.dataset.default || '';
+        const row = formEl.querySelector(`.plugin-svc-row[data-svc="${svcName}"]`);
+        if (!row) return;
+        const field = row.querySelector(`[data-key="${key}"]`);
+        if (field) field.value = def;
+      });
+    });
+
+    // ── Password field reveal ──────────────────────────────────────────────
+    formEl.querySelectorAll('.svc-reveal-btn').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const svcName = btn.dataset.svc;
+        const row = formEl.querySelector(`.plugin-svc-row[data-svc="${svcName}"]`);
+        if (!row) return;
+        const field = row.querySelector('.svc-hdr-field');
+        if (field) field.type = field.type === 'password' ? 'text' : 'password';
+      });
+    });
+
+    // ── Plugin setting resets ──────────────────────────────────────────────
+    formEl.querySelectorAll('.plugin-setting-reset').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const key = btn.dataset.key;
+        const def = btn.dataset.default || '';
+        const field = formEl.querySelector(`.plugin-setting-field[data-key="${key}"]`);
+        if (field) field.value = def;
+      });
+    });
+
+    // ── Service row expand/collapse (click anywhere on header) ───────────
+    formEl.querySelectorAll('.svc-header-row').forEach(header => {
+      const svcName = header.dataset.svc;
+      const body = formEl.querySelector(`.svc-config-body[data-svc="${svcName}"]`);
+      const chevron = formEl.querySelector(`.svc-chevron[data-svc="${svcName}"]`);
+      if (!body) return;
+      header.addEventListener('click', (e) => {
+        if (e.target.closest('.admin-btn-sm, input, label, select')) return;
+        const isOpen = body.style.display !== 'none';
+        body.style.display = isOpen ? 'none' : '';
+        if (chevron) {
+          chevron.style.transform = isOpen ? '' : 'rotate(180deg)';
+          chevron.style.opacity = isOpen ? '0.35' : '0.7';
+        }
+      });
+    });
+
+    // ── Test buttons ──────────────────────────────────────────────────────
+    formEl.querySelectorAll('.plugin-test-btn').forEach(btn => {
+      btn.addEventListener('click', async () => {
+        btn.disabled = true;
+        btn.textContent = '…';
+        try {
+          const fresh = await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/refresh`, {
+            method: 'POST', credentials: 'same-origin'
+          });
+          if (fresh.ok) showPluginForm(pluginName, await fresh.json());
+        } finally {
+          btn.disabled = false;
+          btn.textContent = 'Test';
+        }
+      });
+    });
+
+    // ── Export settings ───────────────────────────────────────────────────
+    formEl.querySelector('#plugin-form-export').addEventListener('click', async () => {
+      try {
+        const r = await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/export`, {
+          credentials: 'same-origin'
+        });
+        if (!r.ok) { msgEl.textContent = 'Export failed'; msgEl.style.color = 'var(--red)'; return; }
+        const blob = await r.blob();
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = `${pluginName}-settings.json`;
+        a.click();
+        URL.revokeObjectURL(url);
+      } catch (e) {
+        msgEl.textContent = 'Export error: ' + e.message;
+        msgEl.style.color = 'var(--red)';
+      }
+    });
+
+    // ── Import settings ───────────────────────────────────────────────────
+    formEl.querySelector('#plugin-form-import-file').addEventListener('change', async (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      try {
+        const text = await file.text();
+        const body = JSON.parse(text);
+        const r = await fetch(`/api/plugins/${encodeURIComponent(pluginName)}/import-settings`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          credentials: 'same-origin',
+          body: JSON.stringify(body),
+        });
+        if (r.ok) {
+          msgEl.textContent = 'Settings imported';
+          msgEl.style.color = 'var(--color-success,#50fa7b)';
+          setTimeout(() => showPluginForm(pluginName, plugin), 800);
+        } else {
+          const err = await r.json().catch(() => ({}));
+          msgEl.textContent = err.detail || 'Import failed';
+          msgEl.style.color = 'var(--red)';
+        }
+      } catch (err) {
+        msgEl.textContent = 'Invalid JSON file';
+        msgEl.style.color = 'var(--red)';
+      }
+      e.target.value = '';
+    });
+
+    // ── Cancel ────────────────────────────────────────────────────────────
+    formEl.querySelector('#plugin-form-cancel').addEventListener('click', () => {
+      formEl.style.display = 'none';
+    });
+
+    // ── Save (parallel requests) ───────────────────────────────────────────
+    formEl.querySelector('#plugin-form-save').addEventListener('click', async () => {
+      const saves = [];
+
+      // Plugin-level settings
+      const pluginPayload = {};
+      formEl.querySelectorAll('.plugin-setting-field').forEach(f => {
+        pluginPayload[f.dataset.key] = f.value;
+      });
+      if (Object.keys(pluginPayload).length) {
+        saves.push(
+          fetch(`/api/plugins/${encodeURIComponent(pluginName)}/settings`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            credentials: 'same-origin',
+            body: JSON.stringify(pluginPayload),
+          }).then(async r => {
+            if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || 'Plugin settings save failed');
+          })
+        );
+      }
+
+      // Per-service settings
+      formEl.querySelectorAll('.plugin-svc-row').forEach(row => {
+        const svcName = row.dataset.svc;
+        const svcPayload = {};
+        row.querySelectorAll('[data-key]').forEach(f => {
+          if (f.tagName === 'INPUT' && !f.disabled && f.type !== 'checkbox') {
+            svcPayload[f.dataset.key] = f.value;
+          }
+        });
+        if (Object.keys(svcPayload).length) {
+          saves.push(
+            fetch(`/api/plugins/${encodeURIComponent(pluginName)}/services/${encodeURIComponent(svcName)}/settings`, {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              credentials: 'same-origin',
+              body: JSON.stringify(svcPayload),
+            }).then(async r => {
+              if (!r.ok) throw new Error((await r.json().catch(() => ({}))).detail || `Service ${svcName} save failed`);
+            })
+          );
+        }
+      });
+
+      if (!saves.length) {
+        msgEl.textContent = 'No changes to save';
+        msgEl.style.color = '';
+        setTimeout(() => { msgEl.textContent = ''; }, 1500);
+        return;
+      }
+
+      const results = await Promise.allSettled(saves);
+      const errors = results.filter(r => r.status === 'rejected').map(r => r.reason?.message || 'Save failed');
+      if (errors.length) {
+        msgEl.textContent = errors.join(' | ');
+        msgEl.style.color = 'var(--red)';
+      } else {
+        msgEl.textContent = 'Saved';
+        msgEl.style.color = 'var(--color-success,#50fa7b)';
+        setTimeout(() => { msgEl.textContent = ''; }, 2000);
+        await renderList();
+      }
     });
   }
 
@@ -3748,6 +4255,8 @@ async function initUnifiedIntegrations() {
     else if (type === 'codex') showAgentForm('codex', editId);
     else if (type === 'claude') showAgentForm('claude', editId);
     else if (type === 'vault') showVaultForm();
+    else if (type === 'openbao') showOpenBaoForm();
+    else if (type === 'plugin') { /* handled by renderList click — no-op here */ }
   }
 
   // ── API form ──
@@ -4991,6 +5500,93 @@ async function initUnifiedIntegrations() {
     });
   }
 
+  // ── OpenBao form ──
+  async function showOpenBaoForm() {
+    formEl.innerHTML = `
+      <div class="admin-card" style="margin-top:8px">
+        <h2 style="font-size:13px">OpenBao — Plugin Secrets Backend</h2>
+        <div id="uf-ob-status" style="font-size:11px;opacity:0.7;margin-bottom:8px">Loading...</div>
+        <div class="settings-col">
+          <div class="settings-row"><label class="settings-label">Server URL</label><input id="uf-ob-url" class="settings-input" placeholder="http://openbao.local:8200"></div>
+          <div class="settings-row"><label class="settings-label">Token</label><input id="uf-ob-token" class="settings-input" type="password" placeholder="Leave blank to keep existing token"></div>
+          <div class="settings-row"><label class="settings-label">KV Mount</label><input id="uf-ob-mount" class="settings-input" placeholder="secret" value="secret"></div>
+          <div class="settings-row"><label class="settings-label">Prefix</label><input id="uf-ob-prefix" class="settings-input" placeholder="odysseus/plugins" value="odysseus/plugins"></div>
+          <div class="settings-row" style="margin-top:10px;align-items:center;justify-content:flex-end;gap:6px;flex-wrap:wrap;">
+            <span id="uf-ob-msg" style="font-size:11px;flex:1;margin-right:8px"></span>
+            <button class="admin-btn-add" id="uf-ob-test" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));">Test</button>
+            <button class="admin-btn-add" id="uf-ob-save" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));font-weight:600;">Save</button>
+            <button class="admin-btn-add" id="uf-ob-cancel" style="background:transparent;color:var(--accent,var(--red));border-color:color-mix(in srgb,var(--accent,var(--red)) 45%,var(--border));">Cancel</button>
+          </div>
+          <div style="font-size:10px;opacity:0.5;margin-top:6px;line-height:1.4">
+            When configured, plugin settings (MCP URLs, auth headers) are stored as KV v2 secrets in OpenBao instead of plain JSON files. The token is stored locally and never returned by the API.
+          </div>
+        </div>
+      </div>`;
+
+    const msg = (text, color) => {
+      const m = el('uf-ob-msg');
+      m.textContent = text || '';
+      m.style.color = color || '';
+    };
+
+    async function refreshStatus() {
+      try {
+        const r = await fetch('/api/openbao/config', { credentials: 'same-origin' });
+        const d = await r.json();
+        el('uf-ob-url').value = d.url || '';
+        el('uf-ob-mount').value = d.mount || 'secret';
+        el('uf-ob-prefix').value = d.prefix || 'odysseus/plugins';
+        const statusEl = el('uf-ob-status');
+        if (d.configured) {
+          statusEl.textContent = `Configured — ${d.url} (token set)`;
+          statusEl.style.color = 'var(--green,#50fa7b)';
+        } else {
+          statusEl.textContent = 'Not configured — plugin settings stored as local JSON files';
+          statusEl.style.color = '';
+        }
+      } catch (_) {
+        el('uf-ob-status').textContent = 'Failed to load config';
+      }
+    }
+    await refreshStatus();
+
+    el('uf-ob-cancel').addEventListener('click', () => { formEl.style.display = 'none'; });
+
+    el('uf-ob-test').addEventListener('click', async () => {
+      msg('Testing...');
+      try {
+        const r = await fetch('/api/openbao/test', { method: 'POST', credentials: 'same-origin' });
+        const d = await r.json();
+        if (d.ok) msg(`Connected — OpenBao ${d.version || ''}`, 'var(--green,#50fa7b)');
+        else msg(d.error || 'Connection failed', 'var(--red)');
+      } catch (e) { msg('Error: ' + e.message, 'var(--red)'); }
+    });
+
+    el('uf-ob-save').addEventListener('click', async () => {
+      msg('Saving...');
+      try {
+        const r = await fetch('/api/openbao/config', {
+          method: 'POST', credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            url: el('uf-ob-url').value.trim(),
+            token: el('uf-ob-token').value,
+            mount: el('uf-ob-mount').value.trim() || 'secret',
+            prefix: el('uf-ob-prefix').value.trim() || 'odysseus/plugins',
+          }),
+        });
+        const d = await r.json();
+        if (d.ok) {
+          el('uf-ob-token').value = '';
+          if (d.probe?.ok) msg(`Saved — OpenBao ${d.probe.version || ''}`, 'var(--green,#50fa7b)');
+          else if (d.probe?.error) msg(`Saved — probe failed: ${d.probe.error}`, 'var(--orange,#ffb86c)');
+          else msg('Saved', 'var(--green,#50fa7b)');
+          await refreshStatus(); await renderList();
+        } else msg(d.error || 'Failed', 'var(--red)');
+      } catch (e) { msg('Error: ' + e.message, 'var(--red)'); }
+    });
+  }
+
   // ── MCP form — full management view ──
   async function showMcpForm(editId) {
     // Toggle an in-flight loading state on a button (disabled + dimmed + label).
@@ -5695,6 +6291,198 @@ async function initUnifiedIntegrations() {
     });
   }
 
+  // Reset form panel to idle on each fresh mount
+  if (formEl) {
+    formEl.style.display = 'none';
+    formEl.innerHTML = '<div style="padding:24px;opacity:0.4;font-size:12px;text-align:center">Select an integration to configure</div>';
+  }
+
+  // ── Import Plugin modal ────────────────────────────────────────────────────
+  function _openImportPluginModal() {
+    const _esc = s => { const d = document.createElement('div'); d.textContent = String(s ?? ''); return d.innerHTML; };
+
+    // Create overlay
+    const overlay = document.createElement('div');
+    overlay.id = 'plugin-import-overlay';
+    Object.assign(overlay.style, {
+      position: 'fixed', inset: '0', background: 'rgba(0,0,0,0.6)',
+      zIndex: '10000', display: 'flex', alignItems: 'center', justifyContent: 'center',
+    });
+
+    const panel = document.createElement('div');
+    Object.assign(panel.style, {
+      background: 'var(--bg, #1e1e2e)',
+      border: '1px solid var(--border, #444)',
+      borderRadius: '10px',
+      padding: '20px',
+      width: '420px',
+      maxWidth: '95vw',
+      maxHeight: '80vh',
+      overflowY: 'auto',
+      boxShadow: '0 8px 32px rgba(0,0,0,0.5)',
+    });
+
+    panel.innerHTML = `
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:14px">
+        <strong style="font-size:13px">Import Plugin</strong>
+        <button type="button" id="pi-close" style="background:none;border:none;color:var(--fg);opacity:0.5;cursor:pointer;font-size:16px;padding:2px 6px">✕</button>
+      </div>
+
+      <div id="pi-drop-zone" style="border:2px dashed var(--border,#444);border-radius:8px;padding:20px;text-align:center;cursor:pointer;font-size:12px;opacity:0.7;margin-bottom:12px;transition:border-color 0.15s">
+        <div>Drop a <code>plugin.yaml</code> or <code>.zip</code> here</div>
+        <div style="margin-top:6px;font-size:10px">or</div>
+        <label style="cursor:pointer;color:var(--accent,#bd93f9);font-size:11px;margin-top:6px;display:inline-block">
+          Browse file
+          <input type="file" id="pi-file-input" accept=".yaml,.yml,.zip" style="display:none">
+        </label>
+      </div>
+
+      <div id="pi-preview" style="display:none"></div>
+
+      <div id="pi-msg" style="font-size:11px;min-height:16px;margin-bottom:8px"></div>
+
+      <div style="display:flex;justify-content:flex-end;gap:6px">
+        <button type="button" class="admin-btn-sm" id="pi-cancel">Cancel</button>
+        <button type="button" class="admin-btn-add" id="pi-confirm" style="display:none;font-size:11px">Import</button>
+      </div>`;
+
+    overlay.appendChild(panel);
+    document.body.appendChild(overlay);
+
+    const piMsg = panel.querySelector('#pi-msg');
+    const piPreview = panel.querySelector('#pi-preview');
+    const piConfirm = panel.querySelector('#pi-confirm');
+    const dropZone = panel.querySelector('#pi-drop-zone');
+    let _pendingFile = null;
+    let _parsedManifest = null;
+
+    function _close() { overlay.remove(); }
+
+    panel.querySelector('#pi-close').addEventListener('click', _close);
+    panel.querySelector('#pi-cancel').addEventListener('click', _close);
+    overlay.addEventListener('click', e => { if (e.target === overlay) _close(); });
+
+    function _setMsg(text, color) {
+      piMsg.textContent = text;
+      piMsg.style.color = color || '';
+    }
+
+    async function _parseFile(file) {
+      _pendingFile = file;
+      _setMsg('Parsing…');
+      piPreview.style.display = 'none';
+      piConfirm.style.display = 'none';
+      _parsedManifest = null;
+
+      const formData = new FormData();
+      formData.append('file', file);
+
+      try {
+        const r = await fetch('/api/plugins/import', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: formData,
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          _setMsg(data.detail || 'Parse failed', 'var(--red)');
+          return;
+        }
+        _parsedManifest = data;
+        _showPreview(data);
+        _setMsg('');
+      } catch (e) {
+        _setMsg('Error: ' + e.message, 'var(--red)');
+      }
+    }
+
+    function _showPreview(data) {
+      const m = data.manifest || {};
+      const warningHtml = !m.author ? `<div style="font-size:10px;color:#ffb86c;margin-top:6px">⚠ No author in manifest — proceed with caution</div>` : '';
+      const updateHtml = data.already_installed && data.version_delta
+        ? `<div style="font-size:10px;color:#ffb86c;margin-top:6px">⚠ Already installed. Current: v${_esc(data.version_delta.current)} → Incoming: v${_esc(data.version_delta.incoming)}. Settings will be preserved.</div>`
+        : data.already_installed
+        ? `<div style="font-size:10px;color:#ffb86c;margin-top:6px">⚠ Already installed. Reinstalling will overwrite plugin files but preserve settings.</div>`
+        : '';
+      const minVerHtml = data.min_version_ok === false
+        ? `<div style="font-size:10px;color:var(--red);margin-top:6px">✗ Requires Odysseus v${_esc(m.min_odysseus_version || '?')} — upgrade required</div>`
+        : '';
+
+      piPreview.innerHTML = `
+        <div style="border:1px solid var(--border,#333);border-radius:6px;padding:10px;font-size:11px;margin-bottom:10px">
+          <div style="margin-bottom:4px">
+            <strong>${_esc(m.name || '?')}</strong>
+            <span style="opacity:0.4;margin-left:6px">v${_esc(m.version || '?')}</span>
+            ${m.addon_type ? `<span style="font-size:9px;text-transform:uppercase;letter-spacing:0.4px;padding:1px 5px;border:1px solid color-mix(in srgb,var(--accent,#bd93f9) 40%,transparent);border-radius:3px;color:var(--accent,#bd93f9);margin-left:6px">${_esc(m.addon_type)}</span>` : ''}
+          </div>
+          ${m.guid ? `<div style="font-size:10px;opacity:0.35">GUID: ${_esc(m.guid)}</div>` : '<div style="font-size:10px;color:#ffb86c">⚠ No GUID</div>'}
+          ${m.author ? `<div style="font-size:10px;opacity:0.5">Author: ${_esc(m.author)}</div>` : ''}
+          ${m.description ? `<div style="font-size:10px;opacity:0.6;margin-top:4px">${_esc(m.description)}</div>` : ''}
+          ${m.min_odysseus_version ? `<div style="font-size:10px;opacity:0.4">Requires Odysseus ≥ ${_esc(m.min_odysseus_version)}</div>` : ''}
+          ${updateHtml}${warningHtml}${minVerHtml}
+        </div>`;
+      piPreview.style.display = '';
+      if (data.min_version_ok !== false) {
+        piConfirm.style.display = '';
+      }
+    }
+
+    // File input
+    panel.querySelector('#pi-file-input').addEventListener('change', e => {
+      const file = e.target.files[0];
+      if (file) _parseFile(file);
+      e.target.value = '';
+    });
+
+    // Drag and drop
+    dropZone.addEventListener('dragover', e => { e.preventDefault(); dropZone.style.borderColor = 'var(--accent,#bd93f9)'; });
+    dropZone.addEventListener('dragleave', () => { dropZone.style.borderColor = ''; });
+    dropZone.addEventListener('drop', e => {
+      e.preventDefault();
+      dropZone.style.borderColor = '';
+      const file = e.dataTransfer?.files[0];
+      if (file) _parseFile(file);
+    });
+
+    // Confirm (step 2)
+    piConfirm.addEventListener('click', async () => {
+      if (!_pendingFile) return;
+      piConfirm.disabled = true;
+      piConfirm.textContent = '…';
+      _setMsg('Installing…');
+      const formData = new FormData();
+      formData.append('file', _pendingFile);
+      try {
+        const r = await fetch('/api/plugins/import?confirm=true', {
+          method: 'POST',
+          credentials: 'same-origin',
+          body: formData,
+        });
+        const data = await r.json().catch(() => ({}));
+        if (!r.ok) {
+          _setMsg(data.detail || 'Install failed', 'var(--red)');
+          piConfirm.disabled = false;
+          piConfirm.textContent = 'Import';
+          return;
+        }
+        _close();
+        await renderList();
+        // Open the plugin panel for the newly installed plugin
+        if (data.name) showPluginForm(data.name, data);
+      } catch (e) {
+        _setMsg('Error: ' + e.message, 'var(--red)');
+        piConfirm.disabled = false;
+        piConfirm.textContent = 'Import';
+      }
+    });
+  }
+
+  // Wire the Import Plugin button
+  const importPluginBtn = el('unified-intg-import-plugin-btn');
+  if (importPluginBtn) {
+    importPluginBtn.addEventListener('click', _openImportPluginModal);
+  }
+
   await renderList();
 }
 
@@ -5728,6 +6516,13 @@ export function open(tab) {
   document.body.classList.toggle('settings-appearance-open', activeTab === 'appearance');
   syncAppearanceOpacity(activeTab === 'appearance');
   if (activeTab === 'ai') refreshAiModelEndpoints();
+  if (activeTab === 'integrations' && _unifiedInited) {
+    const _formEl = el('unified-intg-form');
+    if (_formEl) {
+      _formEl.style.display = 'none';
+      _formEl.innerHTML = '<div style="padding:24px;opacity:0.4;font-size:12px;text-align:center">Select an integration to configure</div>';
+    }
+  }
   if (ADMIN_TABS.has(activeTab) && window.adminModule && !window.adminModule._initialized) {
     window.adminModule._initData();
   }
